@@ -23,7 +23,9 @@ export default defineHandler(async (event) => {
   }
 
   try {
-    const path = event.context.params?.path;
+   const path =
+  event.context.params?.path ||
+  event.path?.replace(/^\/api\/github\/?/, "");
 
     if (!path || path.includes("..")) {
       return new Response(

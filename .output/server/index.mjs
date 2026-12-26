@@ -74,14 +74,14 @@ var public_assets_data_default = {
 		"type": "text/css; charset=utf-8",
 		"path": "../public/assets/index-C9KuKvNh.css",
 		"etag": "\"1cc4~vJN1xNxVgVG1eFNGV7_1KWdpSKiVT5AbWRzPpXTs670\"",
-		"mtime": "2026-12-26T11:48:18.358Z",
+		"mtime": "2026-12-26T11:54:30.467Z",
 		"size": 45444
 	},
 	"/assets/index-CUsxmsRP.js": {
 		"type": "text/javascript; charset=utf-8",
 		"path": "../public/assets/index-CUsxmsRP.js",
 		"etag": "\"9jm6~2B5Yn-Bu2EyJe_Jnxue6Zk70AY0dhdfAbqiwGhXVcTw\"",
-		"mtime": "2026-12-26T11:48:18.356Z",
+		"mtime": "2026-12-26T11:54:30.466Z",
 		"size": 315078
 	},
 	"/devboard-logo.webp": {
