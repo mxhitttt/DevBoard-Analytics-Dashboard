@@ -1,39 +1,50 @@
 
+import { defineHandler } from "nitro";
+
 declare const process: {
   env: {
     GITHUB_TOKEN?: string;
   };
 };
 
-export default async function handler(req: any, res: any) {
-  if (req.method !== "GET") {
-    return res.status(405).json({
-      message: "Method not allowed",
-    });
+export default defineHandler(async (event) => {
+  if (event.req.method !== "GET") {
+    return new Response(
+      JSON.stringify({
+        message: "Method not allowed",
+      }),
+      {
+        status: 405,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
   }
 
   try {
-    const requestUrl = new URL(
-      req.url || "/",
-      "https://devboard.local"
-    );
+    const path = event.context.params?.path;
 
-    const githubPath = requestUrl.pathname.replace(
-      /^\/api\/github/,
-      ""
-    );
-
-    if (!githubPath || githubPath === "/" || githubPath.includes("..")) {
-      return res.status(400).json({
-        message: "Invalid GitHub API path",
-      });
+    if (!path || path.includes("..")) {
+      return new Response(
+        JSON.stringify({
+          message: "Invalid GitHub API path",
+        }),
+        {
+          status: 400,
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
     }
 
     const targetUrl = new URL(
-      `https://api.github.com${githubPath}`
+      path,
+      "https://api.github.com/"
     );
 
-    targetUrl.search = requestUrl.search;
+    targetUrl.search = event.url.search;
 
     const headers: Record<string, string> = {
       Accept: "application/vnd.github+json",
@@ -47,16 +58,22 @@ export default async function handler(req: any, res: any) {
       headers.Authorization = `Bearer ${token}`;
     }
 
-    const response = await fetch(targetUrl.toString(), {
-      method: "GET",
-      headers,
-    });
+    const response = await fetch(
+      targetUrl.toString(),
+      {
+        method: "GET",
+        headers,
+      }
+    );
 
     const data = await response.text();
 
-    res.setHeader(
+    const responseHeaders = new Headers();
+
+    responseHeaders.set(
       "Content-Type",
-      response.headers.get("content-type") || "application/json"
+      response.headers.get("content-type") ||
+        "application/json"
     );
 
     [
@@ -68,16 +85,27 @@ export default async function handler(req: any, res: any) {
       const value = response.headers.get(header);
 
       if (value) {
-        res.setHeader(header, value);
+        responseHeaders.set(header, value);
       }
     });
 
-    return res.status(response.status).send(data);
+    return new Response(data, {
+      status: response.status,
+      headers: responseHeaders,
+    });
   } catch (error) {
     console.error("GitHub API Proxy Error:", error);
 
-    return res.status(500).json({
-      message: "Unable to connect to GitHub API",
-    });
+    return new Response(
+      JSON.stringify({
+        message: "Unable to connect to GitHub API",
+      }),
+      {
+        status: 500,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
   }
-}
+});

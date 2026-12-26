@@ -2,6 +2,7 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { nitro } from "nitro/vite";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -9,14 +10,18 @@ export default defineConfig(({ mode }) => {
 
   if (!githubToken) {
     console.warn(
-      "[DevBoard] GITHUB_TOKEN missing. GitHub API will use unauthenticated limits."
+      "[DevBoard] GITHUB_TOKEN missing."
     );
   } else {
     console.log("[DevBoard] GitHub token detected.");
   }
 
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      nitro(),
+      react(),
+      tailwindcss(),
+    ],
 
     server: {
       proxy: {

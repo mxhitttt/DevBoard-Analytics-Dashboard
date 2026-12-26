@@ -1,0 +1,25 @@
+
+# DevBoard — GitHub Developer Dashboard
+
+> DevBoard is a GitHub developer dashboard for exploring public developer profiles, repositories, commits, and contribution activity.
+
+## About
+
+DevBoard helps users explore publicly available GitHub information through a focused dashboard. It uses GitHub data and an external contribution service. Results may be limited by API rate limits and public data availability.
+
+## Main sections
+
+- [Overview](https://devboard-analytics-dashboard.vercel.app/#overview) — Developer profiles and statistics.
+- [Explore](https://devboard-analytics-dashboard.vercel.app/#explore) — Discover public GitHub developers.
+- [Repositories](https://devboard-analytics-dashboard.vercel.app/#repositories) — Explore public repositories.
+- [Activity](https://devboard-analytics-dashboard.vercel.app/#activity) — View available public events and commit records.
+- [About](https://devboard-analytics-dashboard.vercel.app/#about) — Project details, technology and data limitations.
+
+## Data sources
+
+- [GitHub REST API](https://docs.github.com/en/rest) — Public GitHub profiles, repositories and activity.
+- [GitHub Contributions API](https://github-contributions-api.jogruber.de/) — External contribution calendar data.
+
+## Important limitations
+
+DevBoard does not provide private GitHub activity or a complete contribution history. API rate limits and external service availability can affect results.
