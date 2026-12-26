@@ -9,43 +9,82 @@ declare const process: {
 
 export default defineHandler(async (event) => {
   if (event.req.method !== "GET") {
-    return new Response(
-      JSON.stringify({
+    return Response.json(
+      {
         message: "Method not allowed",
-      }),
+      },
       {
         status: 405,
-        headers: {
-          "Content-Type": "application/json",
-        },
       }
     );
   }
 
   try {
-   const path =
-  event.context.params?.path ||
-  event.path?.replace(/^\/api\/github\/?/, "");
+    // Get GitHub API path from Nitro route parameters.
+    const routePath = event.context.params?.path;
 
-    if (!path || path.includes("..")) {
-      return new Response(
-        JSON.stringify({
+    // Fallback: extract path directly from request URL.
+    const fallbackPath = event.url.pathname.replace(
+      /^\/api\/github\/?/,
+      ""
+    );
+
+    const path = (
+      typeof routePath === "string" && routePath.length > 0
+        ? routePath
+        : fallbackPath
+    ).replace(/^\/+/, "");
+
+    // Validate the requested path.
+    let decodedPath: string;
+
+    try {
+      decodedPath = decodeURIComponent(path);
+    } catch {
+      return Response.json(
+        {
           message: "Invalid GitHub API path",
-        }),
+        },
         {
           status: 400,
-          headers: {
-            "Content-Type": "application/json",
-          },
         }
       );
     }
 
+    if (
+      !path ||
+      decodedPath.split("/").some(
+        (segment) => segment === "." || segment === ".."
+      )
+    ) {
+      return Response.json(
+        {
+          message: "Invalid GitHub API path",
+        },
+        {
+          status: 400,
+        }
+      );
+    }
+
+    // Build GitHub API URL.
     const targetUrl = new URL(
       path,
       "https://api.github.com/"
     );
 
+    if (targetUrl.origin !== "https://api.github.com") {
+      return Response.json(
+        {
+          message: "Invalid GitHub API destination",
+        },
+        {
+          status: 400,
+        }
+      );
+    }
+
+    // Preserve original query parameters.
     targetUrl.search = event.url.search;
 
     const headers: Record<string, string> = {
@@ -54,22 +93,22 @@ export default defineHandler(async (event) => {
       "User-Agent": "DevBoard-GitHub-Dashboard",
     };
 
+    // Read token from server environment.
     const token = process.env.GITHUB_TOKEN;
 
     if (token) {
       headers.Authorization = `Bearer ${token}`;
     }
 
-    const response = await fetch(
-      targetUrl.toString(),
-      {
-        method: "GET",
-        headers,
-      }
-    );
+    // Request real data from GitHub.
+    const response = await fetch(targetUrl.toString(), {
+      method: "GET",
+      headers,
+    });
 
     const data = await response.text();
 
+    // Forward GitHub response headers.
     const responseHeaders = new Headers();
 
     responseHeaders.set(
@@ -98,15 +137,12 @@ export default defineHandler(async (event) => {
   } catch (error) {
     console.error("GitHub API Proxy Error:", error);
 
-    return new Response(
-      JSON.stringify({
+    return Response.json(
+      {
         message: "Unable to connect to GitHub API",
-      }),
+      },
       {
         status: 500,
-        headers: {
-          "Content-Type": "application/json",
-        },
       }
     );
   }

@@ -1,4 +1,4 @@
-// server/api/github/[...path].ts
+// server/routes/api/github/[...path].ts
 async function handler(req, res) {
 	if (req.method !== "GET") return res.status(405).json({ message: "Method not allowed" });
 	try {

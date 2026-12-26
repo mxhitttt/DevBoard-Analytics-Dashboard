@@ -74,14 +74,14 @@ var public_assets_data_default = {
 		"type": "text/css; charset=utf-8",
 		"path": "../public/assets/index-C9KuKvNh.css",
 		"etag": "\"1cc4~vJN1xNxVgVG1eFNGV7_1KWdpSKiVT5AbWRzPpXTs670\"",
-		"mtime": "2026-12-26T11:54:30.467Z",
+		"mtime": "2026-12-26T12:00:27.060Z",
 		"size": 45444
 	},
 	"/assets/index-CUsxmsRP.js": {
 		"type": "text/javascript; charset=utf-8",
 		"path": "../public/assets/index-CUsxmsRP.js",
 		"etag": "\"9jm6~2B5Yn-Bu2EyJe_Jnxue6Zk70AY0dhdfAbqiwGhXVcTw\"",
-		"mtime": "2026-12-26T11:54:30.466Z",
+		"mtime": "2026-12-26T12:00:27.060Z",
 		"size": 315078
 	},
 	"/devboard-logo.webp": {
@@ -408,12 +408,12 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		return r.reverse();
 	};
 })();
-var _lazy_3f34bcb748aae96c = defineLazyEventHandler(() => import("./_...path_.mjs"));
+var _lazy_03fd75ef4192b8ff = defineLazyEventHandler(() => import("./_...path_.mjs"));
 var _lazy_ccf98f53ca1a1973 = defineLazyEventHandler(() => import("./_chunks/renderer-template.mjs"));
 var findRoute = /* @__PURE__ */ (() => {
 	const $0 = {
 		route: "/api/github/:path(.*)",
-		handler: _lazy_3f34bcb748aae96c
+		handler: _lazy_03fd75ef4192b8ff
 	}, $1 = {
 		route: "/**",
 		handler: _lazy_ccf98f53ca1a1973
