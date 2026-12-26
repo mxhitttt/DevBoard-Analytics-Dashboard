@@ -1,15 +1,21 @@
-# DevBoard
+# DevBoard --- GitHub Developer Dashboard
 
-**A developer-first analytics dashboard: see how your code ships, not how your ads perform.**
+Explore public GitHub developer profiles, repositories, contribution
+activity, and repository insights in one focused dashboard.
 
-Built with React, TypeScript, Tailwind CSS, Recharts and Vite.
+**Live demo:** Add your deployed URL here\
+**Repository:** https://github.com/mxhitttt/DevBoard-Analytics-Dashboard
 
-[Live Demo](https://your-devboard-demo.vercel.app) · [Report a Bug](https://github.com/your-username/devboard/issues) · [Request a Feature](https://github.com/your-username/devboard/issues)
+------------------------------------------------------------------------
 
-![DevBoard dashboard](./screenshots/dashboard.png)
+## Overview
 
----
+DevBoard is a responsive GitHub analytics dashboard built to make public
+developer activity easier to explore. Search for a GitHub username and
+review profile information, repository statistics, contribution
+activity, and recent public events through a clean interface.
 
+<<<<<<< HEAD
 ## The Problem
 
 Most dashboard templates and tutorials are built around **business data**: traffic, revenue, users. Developers and engineering teams rarely get a clean, visual view of **their own work**:
@@ -31,74 +37,194 @@ DevBoard puts commits, pull requests, issues, builds and language usage on **one
 | Customization | Template-based | Not customizable | **Date ranges, theme, searchable and sortable tables** |
 | Codebase | Often JavaScript, loosely typed | Closed source | **Open source, fully typed with TypeScript** |
 | Learning value | Generic CRUD charts | None | **Realistic dev-domain data model and clean architecture** |
+=======
+The project uses GitHub's public data rather than fabricated demo
+metrics. Where an API or third-party source has limitations, the
+interface should communicate those limitations instead of presenting
+incomplete information as a complete record.
+>>>>>>> e99b533 (Add README and secure environment configuration)
 
 ## Features
 
-### Available now
-- **Overview cards** for commits, pull requests, open issues and build status
-- **Four chart types**: line, bar, area and pie (Recharts)
-- **Date range filter**: daily, weekly, monthly
-- **Commit activity, pull request and issue tracking**
-- **Language usage breakdown**
-- **Data tables** with search, sort and pagination
-- **Dark and light theme**
-- **Responsive layout** for mobile, tablet and desktop
+-   **Developer overview** --- Search for a GitHub username and view
+    public profile details.
+-   **Profile statistics** --- View public repository, follower,
+    following, and repository-star information.
+-   **Contribution graph** --- Explore contribution activity using the
+    GitHub Contributions API by Jogruber.
+-   **Repository explorer** --- Browse a developer's public repositories
+    and inspect details such as language, stars, forks, and last update.
+-   **Developer discovery** --- Search public GitHub users and explore
+    results using available filters.
+-   **Recent activity** --- Review available recent public GitHub
+    events, including supported event types.
+-   **Commit activity** --- Display commit information returned by
+    GitHub's commit search endpoint, with the limitations of GitHub's
+    search index in mind.
+-   **Responsive interface** --- Layouts designed for desktop, tablet,
+    and mobile screens.
+-   **Accessible UI details** --- Semantic structure, readable contrast,
+    keyboard-friendly controls, and clear loading, empty, and error
+    states.
 
-### In progress / next up
-- [ ] Live GitHub data via the GitHub REST API (enter any username or repo)
-- [ ] Contribution heatmap (GitHub-style calendar)
-- [ ] Repository comparison view (two repos side by side)
-- [ ] PR health metrics: average time to merge, review turnaround
-- [ ] Build success rate trend and failure alerts
-- [ ] Export reports as CSV and PDF
-- [ ] Persist theme and filters in `localStorage`
-- [ ] Loading skeletons and error states
-- [ ] Unit tests (Vitest and React Testing Library)
+## Technology
 
-## Tech Stack and Why
+  -----------------------------------------------------------------------
+  Technology                          Usage
+  ----------------------------------- -----------------------------------
+  React                               Component-based user interface
 
-| Tool | Reason |
-|---|---|
-| **React** | Component-based UI, easy to split cards, charts and tables into reusable pieces |
-| **TypeScript** | Typed data models (commits, PRs, issues) catch bugs before runtime |
-| **Tailwind CSS** | Fast, consistent styling, built-in dark mode and responsive utilities |
-| **Recharts** | Declarative, React-friendly charts |
-| **Vite** | Fast dev server and optimized production builds |
+  TypeScript                          Type-safe application code
 
-## Getting Started
+  Vite                                Development server and production
+                                      build
 
-**Requirements:** Node.js 18 or higher and npm.
+  Tailwind CSS                        Responsive styling and design
+                                      system
 
-```bash
-git clone https://github.com/your-username/devboard.git
-cd devboard
+  Lucide React                        Interface icons
+
+  Recharts                            Data visualisation
+
+  GitHub REST API                     Public profiles, repositories,
+                                      events, and commit search
+  -----------------------------------------------------------------------
+
+## Performance and Lighthouse
+
+The production build was tested locally using Vite Preview
+(`http://localhost:4173/`) in an Incognito browser session. The reported
+Lighthouse results were:
+
+  Lighthouse category     Reported score
+  --------------------- ----------------
+  Performance                        100
+  Accessibility                      100
+  Best Practices                     100
+  SEO                                100
+
+**Important:** Lighthouse scores are out of 100, so "100+" is not a
+valid score. These are the results reported for the local production
+preview at the time of testing; they are not a guarantee of the same
+scores on every device or after deployment. Hosting, network conditions,
+browser versions, API responses, and third-party services can affect
+live results. Re-run Lighthouse against the deployed URL to record the
+final production scores.
+
+The production build completed successfully with `npm run build`.
+
+## Data sources and limitations
+
+DevBoard is designed to show real data returned by its configured
+sources. It does not generate or hardcode fictional live activity.
+
+-   **GitHub REST API:** Supplies public profile, repository, public
+    event, and commit-search data.
+-   **GitHub Contributions API by Jogruber:** Supplies the contribution
+    calendar data. This is a third-party service, not an official GitHub
+    endpoint.
+-   **Public activity is not complete account history:** GitHub's public
+    events endpoint returns a limited recent event feed and does not
+    represent every action or private activity.
+-   **Commit search is not a complete commit archive:** GitHub Search
+    API results depend on GitHub's indexing and identity matching.
+    Commits may be missing when author or committer information is not
+    associated with the searched GitHub account. Search results are also
+    limited by the API.
+-   **Repository coverage:** The current implementation retrieves up to
+    100 repositories in its profile request. Statistics based on that
+    response may not include repositories beyond that limit.
+-   **Private data:** DevBoard does not display private repositories or
+    private contributions unless a future implementation explicitly
+    supports and is authorized to access them.
+
+If a source returns incomplete or unavailable data, the dashboard should
+show that limitation or an appropriate empty/error state rather than
+inventing values.
+
+## Getting started
+
+### Requirements
+
+-   Node.js (a current LTS version is recommended)
+-   npm
+-   A GitHub personal access token for authenticated API requests and
+    higher rate limits
+
+### Installation
+
+``` bash
+git clone https://github.com/mxhitttt/DevBoard-Analytics-Dashboard.git
+cd DevBoard-Analytics-Dashboard
 npm install
+```
+
+### Environment variables
+
+Create a `.env.local` file in the project root:
+
+``` env
+GITHUB_TOKEN=your_github_token
+```
+
+Keep this token private. Do not add `.env`, `.env.local`, or any file
+containing credentials to Git. The Vite configuration reads the token
+for the development/preview API proxy; it is not intended to be exposed
+as a client-side `VITE_` variable.
+
+Restart the development server after changing environment variables.
+
+### Run locally
+
+``` bash
 npm run dev
 ```
 
-The app runs at http://localhost:5173
+Vite will print the local development URL in the terminal.
 
-Other commands:
+### Create and preview a production build
 
-```bash
-npm run build      # production build
-npm run preview    # preview the production build
+``` bash
+npm run build
+npm run preview
 ```
 
-## Project Structure
+The preview server normally runs at `http://localhost:4173/`.
 
+## Project structure
+
+``` text
+DevBoard/
+├── public/
+│   ├── .well-known/
+│   ├── devboard-logo.webp
+│   ├── favicon.webp
+│   ├── llms.txt
+│   └── robots.txt
+├── src/
+│   ├── components/
+│   │   ├── common/
+│   │   └── layout/
+│   ├── context/
+│   ├── sections/
+│   │   ├── About.tsx
+│   │   ├── Activity.tsx
+│   │   ├── Explore.tsx
+│   │   ├── Overview.tsx
+│   │   └── Repositories.tsx
+│   ├── services/
+│   │   └── github.ts
+│   ├── styles/
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── vite.config.ts
+└── package.json
 ```
-src/
-├── components/   # Reusable UI components (cards, charts, tables)
-├── pages/        # Dashboard pages
-├── data/         # Mock data (to be replaced by the GitHub API layer)
-├── hooks/        # Custom hooks (filters, theme, pagination)
-├── types/        # Shared TypeScript types
-└── App.tsx
-```
 
-## Design Decisions
+## Quality checks
 
+<<<<<<< HEAD
 
 
 
@@ -106,26 +232,46 @@ src/
 - **Mock data first, API later.** The UI depends on typed interfaces, not on the data source, so swapping mock data for the GitHub API does not require touching components.
 - **Custom hooks for logic.** Filtering, sorting and pagination live in hooks, which keeps components focused on rendering.
 - **Mobile-first responsive design** so the dashboard stays usable on small screens.
+=======
+Before deploying, run:
+>>>>>>> e99b533 (Add README and secure environment configuration)
 
-## Roadmap
+``` bash
+npm run build
+```
 
-1. GitHub API integration with rate-limit handling and caching
-2. Contribution heatmap and PR health metrics
-3. CSV and PDF export
-4. Authentication, so each user can save their own repositories
+Then verify the production preview and test:
 
-## What I Learned
+-   Search for several valid public GitHub usernames.
+-   Check loading, no-result, rate-limit, and API-error states.
+-   Open repository and profile links.
+-   Confirm that missing or partial commit/contribution data is not
+    represented as a complete history.
+-   Test the layout at mobile, tablet, and desktop widths.
+-   Run Lighthouse against the deployed site and compare the four
+    category scores.
 
-- Modelling real-world data with TypeScript interfaces
-- Structuring a React app for reuse and scalability
-- Turning raw data into readable charts and tables
-- Building a responsive layout with a dark and light theme
+## Security
+
+-   Never commit GitHub tokens, API keys, or other secrets.
+-   Keep local environment files out of version control.
+-   If a token is ever exposed or committed, revoke it and create a
+    replacement.
+-   Use least-privilege access for any token used by the application.
 
 ## Author
 
-**Mohit Sharma**
-GitHub: https://github.com/mxhitsharmaa
+**Mohit**\
+Frontend Developer
 
-## License
+-   GitHub: https://github.com/mxhitttt
+-   Portfolio: https://mohitttt.site.je
+-   Email: mxhitttt.09@gmail.com
 
+<<<<<<< HEAD
 MIT
+=======
+------------------------------------------------------------------------
+
+Built with React, TypeScript, Tailwind CSS, and the GitHub API.
+>>>>>>> e99b533 (Add README and secure environment configuration)
