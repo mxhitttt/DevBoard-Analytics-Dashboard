@@ -3,7 +3,7 @@
 Explore public GitHub developer profiles, repositories, contribution
 activity, and repository insights in one focused dashboard.
 
-**Live demo:** Add your deployed URL here\
+**Live demo:** https://devboard-analytics-dashboard.vercel.app/
 **Repository:** https://github.com/mxhitttt/DevBoard-Analytics-Dashboard
 
 ------------------------------------------------------------------------
