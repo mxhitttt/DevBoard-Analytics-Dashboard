@@ -21,9 +21,9 @@
 
           <main>
             <Overview />
-            <Explore />
             <Repositories />
             <Activity />
+            <Explore />
             <About />
           </main>
 
